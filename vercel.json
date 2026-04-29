@@ -1,0 +1,14 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "nextjs",
+  "buildCommand": "next build",
+  "crons": [
+    { "path": "/api/cron/poll", "schedule": "* * * * *" },
+    { "path": "/api/cron/arb-housekeep", "schedule": "*/5 * * * *" }
+  ],
+  "functions": {
+    "app/api/cron/poll/route.ts": { "maxDuration": 60 },
+    "app/api/cron/arb-housekeep/route.ts": { "maxDuration": 60 },
+    "app/api/wallets/analyze/route.ts": { "maxDuration": 60 }
+  }
+}

@@ -1,0 +1,29 @@
+# Fly.io config for the arb worker (NOT the Next.js app).
+#
+#   fly launch --no-deploy --copy-config
+#   fly secrets set POLY_PRIVATE_KEY=… POLY_FUNDER_ADDRESS=… POLY_API_KEY=… …
+#   fly secrets set POSTGRES_URL_NON_POOLING="$(vercel env pull --environment production --yes /tmp/.env && grep POSTGRES_URL_NON_POOLING /tmp/.env | cut -d= -f2-)"
+#   fly deploy
+#
+# `iad` is the closest region to Polymarket's CLOB infrastructure (AWS us-east).
+
+app = "polymarket-arb-worker"
+primary_region = "iad"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  DRY_RUN = "true"
+  KILL_SWITCH = "false"
+  ARB_TICK_MS = "1000"
+  ARB_EDGE_THRESHOLD_BPS = "800"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"
+
+[processes]
+  worker = "npm run arb:worker"
+
+# No HTTP — worker is internal-only. Skip Fly's [http_service] block.
